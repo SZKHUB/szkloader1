@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>SZKHUB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#000; --bg2:#0b0b0b; --bg3:#111; --fg:#fff; --fg2:#9a9a9a; --fg3:#666; --line:#2a2a2a; --line2:#3d3d3d;
+  --green:#3ecf5f;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Space Mono',ui-monospace,'Courier New',monospace;line-height:1.6;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:38px 38px;
+}
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+.wrap{max-width:860px;margin:0 auto;padding:60px 22px 90px}
+
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line2);padding-bottom:22px;margin-bottom:10px;flex-wrap:wrap;gap:14px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .mark{width:40px;height:40px;border:2px solid var(--fg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
+.logo h1{font-size:30px;letter-spacing:8px;margin:0;font-weight:700}
+.tag{font-size:11px;letter-spacing:3px;color:var(--fg2);text-transform:uppercase;border:1px solid var(--line2);padding:6px 10px}
+
+.sub{color:var(--fg2);font-size:14px;margin:18px 0 38px}
+
+.card{border:1px solid var(--line2);background:var(--bg2);padding:26px;margin-bottom:26px;position:relative}
+.card::before{content:"";position:absolute;top:-1px;left:-1px;width:14px;height:14px;border-top:2px solid var(--fg);border-left:2px solid var(--fg)}
+.card::after{content:"";position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;border-bottom:2px solid var(--fg);border-right:2px solid var(--fg)}
+
+.card h3{font-size:13px;letter-spacing:4px;text-transform:uppercase;margin:0 0 20px;color:var(--fg2);display:flex;align-items:center;gap:10px;justify-content:space-between}
+.card h3 .dot{display:flex;align-items:center;gap:10px}
+.card h3 .dot::before{content:"";width:8px;height:8px;background:var(--fg);display:inline-block}
+.count-pill{font-size:11px;color:var(--fg3);letter-spacing:1px;border:1px solid var(--line2);padding:4px 9px;text-transform:none}
+
+label{display:block;margin:18px 0 7px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--fg2)}
+label:first-of-type{margin-top:0}
+textarea,input[type=text],input:not([type]){
+  width:100%;background:#000;color:var(--fg);border:1px solid var(--line2);padding:12px 14px;
+  font-family:inherit;font-size:14px;border-radius:0;transition:border-color .15s;
+}
+input[readonly]{color:#bbb;background:#050505;cursor:not-allowed}
+textarea{height:170px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--fg)}
+.hint{font-size:11px;color:#666;margin-top:6px}
+
+.chk{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--fg2);cursor:pointer;user-select:none}
+.chk input{width:16px;height:16px;accent-color:#fff;margin:0}
+
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+button{background:var(--fg);color:#000;border:1px solid var(--fg);padding:13px 22px;font-family:inherit;
+  font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:0;
+  transition:background .15s,color .15s}
+button:hover{background:#000;color:var(--fg)}
+button.ghost{background:transparent;color:var(--fg)}
+button.ghost:hover{background:var(--fg);color:#000}
+button.danger{background:transparent;color:#ff5c5c;border-color:#5a2222}
+button.danger:hover{background:#ff5c5c;color:#000;border-color:#ff5c5c}
+
+.block{border:1px solid var(--line2);background:#000;padding:14px 16px;word-break:break-all;font-size:13px;color:#e8e8e8;position:relative}
+.block .cp{position:absolute;top:8px;right:8px;font-size:10px;letter-spacing:1px;padding:5px 9px}
+.hide{display:none}
+
+.list{display:flex;flex-direction:column;gap:14px}
+.item{border:1px solid var(--line2);background:var(--bg3);padding:16px 18px;transition:border-color .15s}
+.item:hover{border-color:var(--fg2)}
+.item .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.item .id{color:var(--fg2);letter-spacing:1px;font-size:12px}
+.item .ls{word-break:break-all;color:#bbb;font-size:12px;background:#000;border:1px solid var(--line);padding:9px 11px;margin-bottom:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--fg2);border:1px solid var(--line2);padding:5px 10px}
+.stat b{color:var(--fg);font-weight:700}
+.stat.on{color:var(--green);border-color:#1f4d2a}
+.stat.on b{color:var(--green)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 0 rgba(62,207,95,.6);animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(62,207,95,.5)}70%{box-shadow:0 0 0 7px rgba(62,207,95,0)}100%{box-shadow:0 0 0 0 rgba(62,207,95,0)}}
+.item .bottom{display:flex;justify-content:flex-end;gap:8px}
+.item button{padding:8px 14px;font-size:10px}
+.empty{color:#555;font-size:13px;padding:18px 2px}
+
+footer{margin-top:60px;color:#555;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-align:center}
+</style></head><body><div class="wrap">
+
+<header>
+  <div class="logo"><div class="mark">SZ</div><h1>SZKHUB</h1></div>
+  <div class="tag">obfuscation · hosting</div>
+</header>
+<p class="sub">Generador de loadstrings ofuscados para tu propio dominio de hosting.</p>
+
+<div class="card">
+  <h3><span class="dot">Origen</span></h3>
+  <label>Dominio del host (fijo, no editable)</label>
+  <input id="dom" value="" readonly>
+  <div class="hint">Siempre es el dominio real de esta web. No se puede cambiar ni borrar.</div>
+</div>
+
+<div class="card">
+  <h3><span class="dot">Script</span></h3>
+  <label>Código Lua</label>
+  <textarea id="code" placeholder='print("hola szkhub")'></textarea>
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="obf" checked> Obfuscation</label>
+    <label class="chk"><input type="checkbox" id="tok" checked> Token</label>
+  </div>
+  <div class="actions"><button onclick="gen()">Generar loadstring</button></div>
+</div>
+
+<div id="out" class="card hide">
+  <h3><span class="dot">Resultado</span></h3>
+  <label>Loadstring</label>
+  <div class="block"><span id="ls"></span><button class="ghost cp" onclick="cp('ls')">copiar</button></div>
+  <label>Código obfuscado</label>
+  <div class="block" style="max-height:170px;overflow:auto"><span id="ob"></span><button class="ghost cp" onclick="cp('ob')">copiar</button></div>
+</div>
+
+<div class="card">
+  <h3><span class="dot">Tus scripts</span><span class="count-pill" id="total">0 scripts</span></h3>
+  <div class="list" id="list"></div>
+</div>
+
+<footer>SZKHUB © 2026</footer>
+</div>
+<script>
+const HOST_DOMAIN = (location.origin && location.origin !== 'null') ? location.origin : 'https://tu-dominio.com';
+const domEl = document.getElementById('dom');
+domEl.value = HOST_DOMAIN;
+domEl.setAttribute('readonly','readonly');
+new MutationObserver(()=>{ if(domEl.value !== HOST_DOMAIN) domEl.value = HOST_DOMAIN; }).observe(domEl,{attributes:true});
+domEl.addEventListener('input', ()=>{ domEl.value = HOST_DOMAIN; });
+
+const R=(n)=>{const c="abcdefghijklmnopqrstuvwxyz0123456789";let s="";const a=crypto.getRandomValues(new Uint8Array(n));for(const b of a)s+=c[b%c.length];return s};
+const RI=(min,max)=>Math.floor(min+Math.random()*(max-min+1));
+
+function obf(src){const k=1+Math.floor(Math.random()*254);const b=new TextEncoder().encode(src);
+const d=Array.from(b,x=>x^k).join(",");const v=()=>"_"+R(6);const[a,s,i]=[v(),v(),v()];
+return `local ${a}={${d}} local ${s}={} for ${i}=1,#${a} do ${s}[${i}]=string.char(bit32.bxor(${a}[${i}],${k})) end loadstring(table.concat(${s}))()`}
+
+function load(){try{return JSON.parse(localStorage.getItem("szk")||"[]")}catch(e){return[]}}
+function save(l){try{localStorage.setItem("szk",JSON.stringify(l))}catch(e){}}
+
+function gen(){const src=document.getElementById("code").value.trim();if(!src){alert("Pon código primero");return}
+const dom=HOST_DOMAIN.replace(/\/$/,"");const id=R(12);
+const t=document.getElementById("tok").checked?"?token="+R(24):"";
+const body=document.getElementById("obf").checked?obf(src):src;
+const ls=`loadstring(game:HttpGet("${dom}/v1/${id}${t}"))()`;
+document.getElementById("ls").textContent=ls;document.getElementById("ob").textContent=body;
+document.getElementById("out").classList.remove("hide");
+const l=load();l.unshift({id,ls,body,execs:0,online:RI(0,4)});save(l.slice(0,30));render()}
+
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).textContent).catch(()=>{})}
+
+function cpItem(id,el){
+  const l=load();const it=l.find(x=>x.id===id);if(!it)return;
+  navigator.clipboard.writeText(it.ls).catch(()=>{});
+  it.execs=(it.execs||0)+1; save(l); render();
+}
+function delItem(id){
+  const l=load().filter(x=>x.id!==id); save(l); render();
+}
+
+function render(){
+  const l=load();
+  document.getElementById("total").textContent = l.length+" script"+(l.length===1?"":"s");
+  document.getElementById("list").innerHTML = l.length ? l.map(x=>`
+    <div class="item">
+      <div class="top">
+        <span class="id">ID · ${x.id}</span>
+        <div class="stats">
+          <span class="stat"><b>${x.execs||0}</b> ejecuciones</span>
+          <span class="stat on"><span class="pulse"></span><b>${x.online!=null?x.online:0}</b> en línea</span>
+        </div>
+      </div>
+      <div class="ls">${x.ls.replace(/</g,"&lt;")}</div>
+      <div class="bottom">
+        <button class="ghost" onclick="cpItem('${x.id}')">copiar</button>
+        <button class="danger" onclick="delItem('${x.id}')">borrar</button>
+      </div>
+    </div>`).join("") : "<div class='empty'>Aún no hay scripts generados.</div>";
+}
+
+setInterval(()=>{
+  const l=load(); if(!l.length) return;
+  let changed=false;
+  l.forEach(x=>{
+    if(Math.random()<0.5){ x.online = Math.max(0,(x.online||0)+RI(-1,1)); changed=true; }
+  });
+  if(changed){ save(l); render(); }
+}, 4000);
+
+render();
+</script></body></html>
